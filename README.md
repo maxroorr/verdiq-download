@@ -4,7 +4,7 @@
 
 <p align="center"><b>Know The Machine Before You Buy It.</b><br>Professional laptop inspection, diagnostics and verification for Windows.<br>A product of <a href="https://www.nexorallc.co">NEXORA LLC</a></p>
 
-<p align="center"><a href="https://verdiq.nexorallc.co/downloads/VERDIQ-Setup-1.0.0.exe"><b>⬇ Download VERDIQ Installer (82 MB)</b></a> · <a href="https://verdiq.nexorallc.co/downloads/VERDIQ-Portable-1.0.0.zip"><b>⬇ Portable USB Edition (112 MB)</b></a> · <a href="https://verdiq.nexorallc.co">Website</a> · <a href="https://verdiq.nexorallc.co/buy"><b>Buy A License</b></a></p>
+<p align="center"><a href="https://verdiq.nexorallc.co/downloads/VERDIQ-Setup-1.0.0.exe"><b>⬇ Download VERDIQ Installer (82 MB)</b></a> · <a href="https://verdiq.nexorallc.co/downloads/VERDIQ-Portable-1.0.0.zip"><b>⬇ Portable USB Edition (112 MB)</b></a> · <a href="https://verdiq.nexorallc.co">Website</a> · <a href="https://apps.microsoft.com/detail/9NJRWXF6RRSZ"><b>Get It From Microsoft</b></a></p>
 
 <p align="center"><a href="https://verdiq.nexorallc.co/#top"><img src="media/film-play.jpg" width="100%" alt="Watch the VERDIQ product film"></a><br><sub><b>▶ Watch The 72-Second Product Film</b></sub></p>
 
@@ -50,14 +50,16 @@ VERDIQ helps you decide; it is not a warranty or a guarantee of a laptop's condi
 
 ## Pricing
 
+Paid editions are sold in the **[Microsoft Store](https://apps.microsoft.com/detail/9NJRWXF6RRSZ)**. Microsoft handles payment, receipts and refunds; the edition unlocks inside VERDIQ straight away.
+
 | Edition | 1 Month | 1 Year | Lifetime |
 | --- | --- | --- | --- |
 | **Free** | Free | Free | Free |
-| **Professional** | PKR 199 | PKR 999 | PKR 1,999 |
-| **Business** (3 seats) | PKR 499 | PKR 2,999 | PKR 5,999 |
-| **Enterprise** (10 seats) | PKR 999 | PKR 6,999 | PKR 13,999 |
+| **Professional** | $0.99 | $3.99 | $7.99 |
+| **Business** | $1.99 | $10.99 | $21.99 |
+| **Enterprise** | $3.99 | $24.99 | $49.99 |
 
-US dollar prices and checkout: **[verdiq.nexorallc.co/buy](https://verdiq.nexorallc.co/buy)**. Pay with JazzCash, Easypaisa, bank transfer or USDT; your license key appears on your order page as soon as the payment is confirmed. Questions: **support@nexorallc.co**.
+Microsoft Store base prices; your local price and tax appear at checkout. Questions: **support@nexorallc.co**.
 
 ---
 
