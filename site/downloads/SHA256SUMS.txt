@@ -1,2 +1,2 @@
-6ba06e0982b09b05eafd1f701559e3ed422448c4b6a10d01d2bc8fc5e0bb2cee  VERDIQ-Setup-1.0.0.exe
-0a245d7cc7e812fae371cfce3dab213a91a2d2ca70529cfe87f8fee2de46e603  VERDIQ-Portable-1.0.0.zip
+77aa6e3284e3b97e1a4df44bc78b46c6e0a8e53d72bda2ac9bd19f491431fb36  VERDIQ-Setup-1.0.0.exe
+69b35f6f18cdb9b2bbc9333c8a84ad7137dfe74c5e281c5ed14b3628abb55dd5  VERDIQ-Portable-1.0.0.zip
