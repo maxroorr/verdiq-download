@@ -4,7 +4,7 @@
 
 <p align="center"><b>Know The Machine Before You Buy It.</b><br>Professional laptop inspection, diagnostics and verification for Windows.<br>A product of <a href="https://www.nexorallc.co">NEXORA LLC</a></p>
 
-<p align="center"><a href="https://verdiq.nexorallc.co/downloads/VERDIQ-Setup-1.0.0.exe"><b>⬇ Download VERDIQ Installer (82 MB)</b></a> · <a href="https://verdiq.nexorallc.co/downloads/VERDIQ-Portable-1.0.0.zip"><b>⬇ Portable USB Edition (112 MB)</b></a> · <a href="https://verdiq.nexorallc.co">Website</a></p>
+<p align="center"><a href="https://verdiq.nexorallc.co/downloads/VERDIQ-Setup-1.0.0.exe"><b>⬇ Download VERDIQ Installer (82 MB)</b></a> · <a href="https://verdiq.nexorallc.co/downloads/VERDIQ-Portable-1.0.0.zip"><b>⬇ Portable USB Edition (112 MB)</b></a> · <a href="https://verdiq.nexorallc.co">Website</a> · <a href="https://verdiq.nexorallc.co/buy"><b>Buy A License</b></a></p>
 
 <p align="center"><a href="https://verdiq.nexorallc.co/#top"><img src="media/film-play.jpg" width="100%" alt="Watch the VERDIQ product film"></a><br><sub><b>▶ Watch The 72-Second Product Film</b></sub></p>
 
@@ -48,9 +48,16 @@ Requires Windows 10 or 11, 64-bit. Check your download against the [SHA-256 chec
 
 VERDIQ helps you decide; it is not a warranty or a guarantee of a laptop's condition.
 
-## Business And Licensing
+## Pricing
 
-For Professional, Business and Enterprise licenses, email **support@nexorallc.co**.
+| Edition | 1 Month | 1 Year | Lifetime |
+| --- | --- | --- | --- |
+| **Free** | Free | Free | Free |
+| **Professional** | PKR 199 | PKR 999 | PKR 1,999 |
+| **Business** (3 seats) | PKR 499 | PKR 2,999 | PKR 5,999 |
+| **Enterprise** (10 seats) | PKR 999 | PKR 6,999 | PKR 13,999 |
+
+US dollar prices and checkout: **[verdiq.nexorallc.co/buy](https://verdiq.nexorallc.co/buy)**. Pay with JazzCash, Easypaisa, bank transfer or USDT; your license key appears on your order page as soon as the payment is confirmed. Questions: **support@nexorallc.co**.
 
 ---
 
