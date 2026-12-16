@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERDIQ Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E1013">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0E1013;--panel:#15181D;--raised:#1B1F25;--line:#262B33;--line2:#323843;--ink:#E6EAF0;--ink2:#B7BEC9;--mute:#8C95A2;--faint:#5E6873;--mint:#4FE3C1;--steel:#7AA7FF;--amber:#F2B84B;--red:#FF6B6B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.1}
+p{margin:0}
+header{position:sticky;top:0;z-index:20;background:rgba(14,16,19,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:.26em;font-size:17px}
+.brand b{color:var(--mint)}
+.hd-r{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:15px;color:var(--ink2)}
+.hd-r a{text-decoration:none}.hd-r a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border-radius:9px;border:1px solid var(--line2);background:var(--raised);color:var(--ink);font:600 15px/1 Inter,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:#20252C;border-color:#3C4350}.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--mint);border-color:var(--mint);color:#062A22}.btn.pri:hover{background:#6BEACD}
+.btn.sm{min-height:36px;padding:0 13px;font-size:14px}
+.btn.danger{color:var(--red)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+label{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin:0 0 7px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:9px;color:var(--ink);font:15px Inter,"Segoe UI",sans-serif;padding:11px 13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--mint)}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.muted{color:var(--mute)}.small{font-size:14px}
+.err{color:var(--red);font-size:14px;margin-top:12px;min-height:20px}
+.mono{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;border:1px solid var(--line2)}
+.pill.pending{color:var(--amber);border-color:rgba(242,184,75,.4)}.pill.awaiting_payment{color:var(--steel);border-color:rgba(122,167,255,.4)}
+.pill.approved{color:var(--mint);border-color:rgba(79,227,193,.4)}.pill.rejected{color:var(--red);border-color:rgba(255,107,107,.4)}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px}footer a{text-decoration:none;color:var(--ink2)}footer a:hover{color:var(--mint)}
+footer .made{margin-left:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.tabs{display:flex;gap:4px;margin-left:28px}
+.tabs button{border:0;background:none;color:var(--ink2);font:600 15px Inter,"Segoe UI",sans-serif;padding:8px 13px;border-radius:8px;cursor:pointer;position:relative}
+.tabs button[aria-selected="true"]{color:var(--ink);background:var(--raised)}
+.tabs .badge[hidden]{display:none}
+.tabs .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--amber);color:#2A1D00;font-size:12px;margin-left:6px}
+main{padding:34px 24px 0;max-width:1240px;margin:0 auto}
+h1{font-size:28px;font-weight:800}
+.sub{color:var(--mute);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.kpi{padding:20px}
+.kpi .n{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.kpi .l{color:var(--mute);font-size:14px}
+.kpi.warn .n{color:var(--amber)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.pad{padding:22px}
+.pad h2{font-size:17px;margin-bottom:14px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:170px;border-bottom:1px solid var(--line);padding-top:10px}
+.bars div{flex:1;background:var(--steel);border-radius:4px 4px 0 0;min-height:2px;position:relative;opacity:.85}
+.bars div:hover{opacity:1}
+.bars div:hover::after{content:attr(data-t);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--raised);border:1px solid var(--line2);padding:4px 8px;border-radius:7px;font-size:12px;white-space:nowrap;z-index:2}
+.axis{display:flex;justify-content:space-between;color:var(--faint);font-size:12px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;color:var(--mute);font-weight:600;font-size:13px;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:rgba(255,255,255,.015)}
+.tw{overflow-x:auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line2);background:var(--panel);color:var(--ink2);border-radius:999px;padding:7px 13px;font:600 13.5px Inter,"Segoe UI",sans-serif;cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--mint);color:var(--ink)}
+.search{margin-left:auto;width:min(320px,100%)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.keycell{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:var(--ink2)}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.pricing td{padding:8px}
+.pricing input{padding:9px 10px;font-size:14.5px}
+.mrow{display:grid;grid-template-columns:180px 1fr 110px auto;gap:10px;margin-top:10px;align-items:start}
+.mrow textarea{min-height:46px}
+.signin{max-width:440px;margin:12vh auto 0;padding:34px;text-align:center}
+.signin h1{font-size:26px;margin:16px 0 8px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--raised);border:1px solid var(--line2);border-radius:11px;padding:12px 18px;font-size:15px;box-shadow:0 12px 40px rgba(0,0,0,.45);z-index:50}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:14px;padding:26px;width:min(520px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:14.5px;margin:14px 0}
+.kv span:nth-child(odd){color:var(--mute)}
+.keyfull{background:var(--bg);border:1px solid var(--line2);border-radius:9px;padding:12px;font-size:12.5px;word-break:break-all;margin:10px 0}
+@media(max-width:980px){.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.tabs{margin-left:0;overflow-x:auto}header .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px}.mrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="VERDIQ home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="61" rx="13" fill="#12151A" stroke="#2A3039"/><g fill="none" stroke="#5E6873" stroke-width="2.4" stroke-linecap="round"><path d="M11 19V11h8"/><path d="M45 11h8v8"/><path d="M53 45v8h-8"/><path d="M19 53h-8v-8"/></g><path d="M19.5 24.5 30 44" stroke="#E6EAF0" stroke-width="5.6" stroke-linecap="round"/><path d="M30 44 45.5 18.5" stroke="#4FE3C1" stroke-width="5.6" stroke-linecap="round"/></svg><span>VERDI<b>Q</b></span></a>
+  <nav class="tabs" role="tablist" id="tabs" hidden>
+    <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button role="tab" data-tab="orders" aria-selected="false">Orders<span class="badge" id="pendBadge" hidden>0</span></button>
+    <button role="tab" data-tab="licenses" aria-selected="false">Licenses</button>
+    <button role="tab" data-tab="settings" aria-selected="false">Settings</button>
+  </nav>
+  <div class="hd-r"><a href="/" target="_blank" rel="noopener">View Site</a><button class="btn sm" id="out" hidden type="button">Sign Out</button></div>
+</div></header>
+
+<main id="app"><p class="muted">Loading…</p></main>
+<dialog id="dlg"></dialog>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = (v, c) => c === 'usd' ? '$' + Number(v || 0).toFixed(2) : 'PKR ' + Math.round(Number(v || 0)).toLocaleString('en-US');
+const when = (iso) => iso ? new Date(iso).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+const STATUS = { pending: 'Pending', awaiting_payment: 'Awaiting Payment', approved: 'Approved', rejected: 'Rejected' };
+const PLANS = { professional: 'Professional', business: 'Business', enterprise: 'Enterprise' };
+const TERMS = { month: '1 Month', year: '1 Year', lifetime: 'Lifetime' };
+const app = $('#app');
+let tab = location.hash.slice(1) || 'overview', orderFilter = 'pending';
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) }, credentials: 'same-origin', cache: 'no-store' });
+  const j = await r.json().catch(() => ({ ok: false, error: 'Unexpected response.' }));
+  if (r.status === 401) { signIn(); throw new Error('signin'); }
+  if (!j.ok) throw new Error(j.error || 'Something went wrong.');
+  return j;
+}
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+async function copy(text, msg = 'Copied') { try { await navigator.clipboard.writeText(text); toast(msg); } catch { toast('Copy failed. Select the text instead.'); } }
+
+function signIn() {
+  $('#tabs').hidden = true; $('#out').hidden = true;
+  app.innerHTML = `<div class="card signin">
+    <svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="61" rx="13" fill="#12151A" stroke="#2A3039"/><path d="M19.5 24.5 30 44" stroke="#E6EAF0" stroke-width="5.6" stroke-linecap="round"/><path d="M30 44 45.5 18.5" stroke="#4FE3C1" stroke-width="5.6" stroke-linecap="round"/></svg>
+    <h1>VERDIQ Admin</h1>
+    <p class="muted">No password. We email a one-time sign-in link to the owner's Gmail address.</p>
+    <button class="btn pri" id="send" style="width:100%;margin-top:22px" type="button">Email Me A Sign-In Link</button>
+    <div class="err" id="sErr" role="alert"></div></div>`;
+  $('#send').onclick = async () => {
+    const b = $('#send'); b.disabled = true; b.textContent = 'Sending…'; $('#sErr').textContent = '';
+    try {
+      const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      b.textContent = 'Link Sent'; $('#sErr').style.color = 'var(--mint)';
+      $('#sErr').textContent = `Check ${j.sentTo} and open the link on this device. It works for 15 minutes.`;
+    } catch (e) { b.disabled = false; b.textContent = 'Email Me A Sign-In Link'; $('#sErr').textContent = e.message || 'Could not send the link.'; }
+  };
+}
+
+function setTab(t) {
+  tab = t; history.replaceState(null, '', '#' + t);
+  $$('#tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  ({ overview, orders, licenses, settings })[t]();
+}
+$$('#tabs button').forEach((b) => (b.onclick = () => setTab(b.dataset.tab)));
+$('#out').onclick = async () => { try { await api('/api/admin/logout', { method: 'POST', body: '{}' }); } catch {} signIn(); };
+
+function badge(byStatus) {
+  const n = (byStatus.pending || 0) + (byStatus.awaiting_payment || 0);
+  const b = $('#pendBadge'); b.hidden = !n; b.textContent = n;
+}
+
+function orderRows(list, compact = false) {
+  if (!list.length) return `<div class="empty">No orders here yet.</div>`;
+  if (compact) return `<div class="tw"><table><thead><tr><th>Customer</th><th>Plan</th><th>Amount</th><th>Status</th></tr></thead><tbody>${list.map((o) => `
+    <tr><td>${esc(o.name)}<div class="small"><a href="#" data-view="${esc(o.id)}" class="mono" style="color:var(--steel);font-size:12.5px">${esc(o.id)}</a></div></td>
+    <td>${esc(o.planName)}<div class="muted small">${esc(o.termName)}</div></td>
+    <td style="white-space:nowrap">${money(o.amount, o.currency)}</td>
+    <td><span class="pill ${esc(o.status)}" style="white-space:nowrap">${STATUS[o.status] || esc(o.status)}</span></td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="tw"><table><thead><tr><th>Order</th><th>Customer</th><th>Plan</th><th>Amount</th><th>Payment</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody>${list.map((o) => `
+    <tr><td class="mono" style="font-size:13px;white-space:nowrap"><a href="#" data-view="${esc(o.id)}" style="color:var(--steel)">${esc(o.id)}</a></td>
+    <td>${esc(o.name)}<div class="muted small">${esc(o.email)}${o.phone ? ' · ' + esc(o.phone) : ''}</div></td>
+    <td>${esc(o.planName)}<div class="muted small">${esc(o.termName)}</div></td>
+    <td style="white-space:nowrap">${money(o.amount, o.currency)}</td>
+    <td>${esc(o.method)}<div class="muted small mono">${esc(o.reference)}</div></td>
+    <td><span class="pill ${esc(o.status)}" style="white-space:nowrap">${STATUS[o.status] || esc(o.status)}</span></td>
+    <td class="small muted" style="white-space:nowrap">${when(o.created)}</td>
+    <td><div class="acts">${o.status === 'approved' ? `<button class="btn sm" data-copy="${esc(o.licenseKey)}">Copy Key</button>` : `<button class="btn sm pri" data-approve="${esc(o.id)}">Approve</button>${o.status !== 'rejected' ? `<button class="btn sm danger" data-reject="${esc(o.id)}">Reject</button>` : ''}`}</div></td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function wireOrders(list, reload) {
+  $$('[data-approve]').forEach((b) => (b.onclick = async () => {
+    const o = list.find((x) => x.id === b.dataset.approve);
+    if (!confirm(`Approve ${o.id} for ${o.name} (${money(o.amount, o.currency)})?\nOnly approve after the payment has arrived.`)) return;
+    b.disabled = true;
+    try { const j = await api(`/api/admin/orders/${o.id}/approve`, { method: 'POST', body: '{}' }); toast('Approved. License issued.'); showOrder({ ...o, ...j.order }); reload(); } catch (e) { if (e.message !== 'signin') toast(e.message); b.disabled = false; }
+  }));
+  $$('[data-reject]').forEach((b) => (b.onclick = async () => {
+    const note = prompt('Reason shown to the customer:', 'We could not find this payment. Please send a screenshot to support@nexorallc.co.');
+    if (note === null) return;
+    try { await api(`/api/admin/orders/${b.dataset.reject}/reject`, { method: 'POST', body: JSON.stringify({ note }) }); toast('Order rejected.'); reload(); } catch (e) { if (e.message !== 'signin') toast(e.message); }
+  }));
+  $$('[data-copy]').forEach((b) => (b.onclick = () => copy(b.dataset.copy, 'License key copied')));
+  $$('[data-view]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); showOrder(list.find((x) => x.id === a.dataset.view)); }));
+}
+
+function showOrder(o) {
+  const d = $('#dlg');
+  d.innerHTML = `<h2 style="font-size:20px">${esc(o.id)}</h2><div class="kv">
+    <span>Status</span><span><span class="pill ${esc(o.status)}">${STATUS[o.status]}</span></span>
+    <span>Customer</span><span>${esc(o.name)}</span><span>Email</span><span>${esc(o.email)}</span><span>Phone</span><span>${esc(o.phone || '—')}</span>
+    <span>Plan</span><span>${esc(o.planName)} · ${esc(o.termName)}</span><span>Amount</span><span>${money(o.amount, o.currency)}</span>
+    <span>Paid With</span><span>${esc(o.method)}</span><span>Reference</span><span class="mono">${esc(o.reference)}</span>
+    <span>Note</span><span>${esc(o.note || '—')}</span><span>Placed</span><span>${when(o.created)}</span>${o.decided ? `<span>Decided</span><span>${when(o.decided)}</span>` : ''}</div>
+    ${o.licenseKey ? `<div class="keyfull mono">${esc(o.licenseKey)}</div>` : ''}
+    <div class="acts" style="margin-top:14px">${o.licenseKey ? '<button class="btn pri" id="dCopy">Copy License Key</button>' : ''}<button class="btn" id="dClose">Close</button></div>`;
+  d.showModal();
+  $('#dClose').onclick = () => d.close();
+  if ($('#dCopy')) $('#dCopy').onclick = () => copy(o.licenseKey, 'License key copied');
+}
+
+async function overview() {
+  app.innerHTML = '<p class="muted">Loading…</p>';
+  const s = await api('/api/admin/summary');
+  badge(s.byStatus);
+  const c = s.counters || {};
+  const days = []; for (let i = 29; i >= 0; i--) days.push(new Date(Date.now() - i * 86400000).toISOString().slice(0, 10));
+  const byDay = Object.fromEntries(s.daily.map((d) => [d.day, d]));
+  const max = Math.max(1, ...days.map((d) => byDay[d]?.n || 0));
+  const pend = (s.byStatus.pending || 0) + (s.byStatus.awaiting_payment || 0);
+  app.innerHTML = `<h1>Overview</h1><p class="sub">Signed in as the owner (${esc(s.adminEmail)}). New orders are also emailed to you with a one-click approve button.</p>
+  <div class="kpis">
+    <div class="card kpi ${pend ? 'warn' : ''}"><div class="l">Orders Waiting</div><div class="n">${pend}</div></div>
+    <div class="card kpi"><div class="l">Revenue (PKR)</div><div class="n">${money((c['revenue:pkr'] || 0) / 100, 'pkr')}</div></div>
+    <div class="card kpi"><div class="l">Revenue (USD)</div><div class="n">${money((c['revenue:usd'] || 0) / 100, 'usd')}</div></div>
+    <div class="card kpi"><div class="l">Licenses Issued</div><div class="n">${s.licenses}</div></div>
+    <div class="card kpi"><div class="l">Installer Downloads</div><div class="n">${(c['dl:setup'] || 0).toLocaleString()}</div></div>
+    <div class="card kpi"><div class="l">Portable Downloads</div><div class="n">${(c['dl:portable'] || 0).toLocaleString()}</div></div>
+    <div class="card kpi"><div class="l">Home Page Visits</div><div class="n">${(c['views:home'] || 0).toLocaleString()}</div></div>
+    <div class="card kpi"><div class="l">Approved Orders</div><div class="n">${s.byStatus.approved || 0}</div></div>
+  </div>
+  <div class="two">
+    <div class="card pad"><h2>Orders In The Last 30 Days</h2><div class="bars">${days.map((d) => { const x = byDay[d]; return `<div style="height:${((x?.n || 0) / max) * 100}%" data-t="${d}: ${x?.n || 0} order(s)${x?.pkr ? ', ' + money(x.pkr, 'pkr') : ''}${x?.usd ? ', ' + money(x.usd, 'usd') : ''}"></div>`; }).join('')}</div><div class="axis"><span>${days[0]}</span><span>Today</span></div></div>
+    <div class="card pad"><h2>Latest Orders</h2>${orderRows(s.recent.slice(0, 6), true)}</div>
+  </div>`;
+  wireOrders(s.recent, overview);
+}
+
+async function orders() {
+  app.innerHTML = `<h1>Orders</h1><p class="sub">Approve only after the money has arrived. Approving creates the license key instantly and shows it on the customer's order page.</p>
+  <div class="bar"><div class="chips" id="chips">${['pending', 'awaiting_payment', 'approved', 'rejected', 'all'].map((s) => `<button data-s="${s}" aria-pressed="${s === orderFilter}">${s === 'all' ? 'All' : STATUS[s]}</button>`).join('')}</div><input class="search" id="q" placeholder="Search name, email, order or reference"></div>
+  <div class="card" id="list"><div class="empty">Loading…</div></div>`;
+  const load = async () => {
+    const j = await api(`/api/admin/orders?status=${orderFilter}&q=${encodeURIComponent($('#q').value)}`);
+    $('#list').innerHTML = orderRows(j.orders);
+    wireOrders(j.orders, load);
+    api('/api/admin/summary').then((s) => badge(s.byStatus)).catch(() => {});
+  };
+  $$('#chips button').forEach((b) => (b.onclick = () => { orderFilter = b.dataset.s; $$('#chips button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); load(); }));
+  let t; $('#q').oninput = () => { clearTimeout(t); t = setTimeout(load, 300); };
+  await load();
+}
+
+async function licenses() {
+  app.innerHTML = `<h1>Licenses</h1><p class="sub">Every key issued from orders or by hand. Keys work offline and cannot be cancelled once given, so issue them only to paying or trusted customers.</p>
+  <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)">
+    <div class="card pad"><h2>Issue A License</h2>
+      <label for="lName">Customer Or Shop Name</label><input id="lName" maxlength="120">
+      <label for="lEmail" style="margin-top:12px">Email (Optional)</label><input id="lEmail" type="email" maxlength="160">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><div><label for="lEd">Edition</label><select id="lEd">${Object.entries(PLANS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
+      <div><label for="lTerm">Duration</label><select id="lTerm">${Object.entries(TERMS).map(([k, v]) => `<option value="${k}"${k === 'year' ? ' selected' : ''}>${v}</option>`).join('')}</select></div></div>
+      <label for="lNote" style="margin-top:12px">Note (Optional)</label><input id="lNote" maxlength="300" placeholder="For example: paid in cash">
+      <button class="btn pri" id="issue" style="width:100%;margin-top:16px" type="button">Issue License</button><div class="err" id="lErr"></div></div>
+    <div class="card pad"><div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><h2 style="margin:0">All Licenses</h2><input class="search" id="lq" placeholder="Search name, email or ID"></div><div id="ll"><div class="empty">Loading…</div></div></div>
+  </div>`;
+  const load = async () => {
+    const j = await api(`/api/admin/licenses?q=${encodeURIComponent($('#lq').value)}`);
+    $('#ll').innerHTML = j.licenses.length ? `<div class="tw"><table><thead><tr><th>License</th><th>Holder</th><th>Edition</th><th>Expires</th><th></th></tr></thead><tbody>${j.licenses.map((l) => `<tr><td class="mono small">${esc(l.id)}<div class="muted small">${l.source === 'manual' ? 'Issued by hand' : esc(l.order_id || '')}</div></td><td>${esc(l.name)}<div class="muted small">${esc(l.email || '')}</div></td><td>${PLANS[l.edition]}<div class="muted small">${TERMS[l.term] || ''}</div></td><td class="small">${l.expires ? when(l.expires).slice(0, 11) : 'Never'}</td><td><button class="btn sm" data-copy="${esc(l.key)}">Copy Key</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No licenses yet.</div>';
+    $$('[data-copy]').forEach((b) => (b.onclick = () => copy(b.dataset.copy, 'License key copied')));
+  };
+  let t; $('#lq').oninput = () => { clearTimeout(t); t = setTimeout(load, 300); };
+  $('#issue').onclick = async () => {
+    $('#lErr').textContent = '';
+    try {
+      const j = await api('/api/admin/licenses', { method: 'POST', body: JSON.stringify({ name: $('#lName').value, email: $('#lEmail').value, edition: $('#lEd').value, term: $('#lTerm').value, note: $('#lNote').value }) });
+      const d = $('#dlg');
+      d.innerHTML = `<h2 style="font-size:20px">License Issued</h2><p class="muted" style="margin-top:6px">${esc(j.license.name)} · ${PLANS[j.license.edition]} · ${j.license.expires ? 'until ' + when(j.license.expires).slice(0, 11) : 'Lifetime'}</p><div class="keyfull mono">${esc(j.license.key)}</div><div class="acts"><button class="btn pri" id="dCopy">Copy License Key</button><button class="btn" id="dClose">Close</button></div>`;
+      d.showModal(); $('#dCopy').onclick = () => copy(j.license.key, 'License key copied'); $('#dClose').onclick = () => d.close();
+      $('#lName').value = $('#lEmail').value = $('#lNote').value = '';
+      load();
+    } catch (e) { if (e.message !== 'signin') $('#lErr').textContent = e.message; }
+  };
+  await load();
+}
+
+async function settings() {
+  app.innerHTML = '<p class="muted">Loading…</p>';
+  const s = await api('/api/admin/settings');
+  const P = s.pricing;
+  app.innerHTML = `<h1>Settings</h1><p class="sub">Changes show on the website within a minute.</p>
+  <div class="card pad" style="margin-top:24px"><h2>Prices</h2><div class="tw"><table class="pricing"><thead><tr><th>Edition</th>${Object.values(TERMS).map((t) => `<th>${t} (PKR)</th><th>${t} (USD)</th>`).join('')}</tr></thead><tbody>
+    ${Object.entries(PLANS).map(([p, name]) => `<tr><td style="font-weight:600">${name}</td>${Object.keys(TERMS).map((t) => `<td><input type="number" min="0" step="1" data-p="${p}" data-t="${t}" data-c="pkr" value="${P[p][t].pkr}"></td><td><input type="number" min="0" step="0.01" data-p="${p}" data-t="${t}" data-c="usd" value="${P[p][t].usd}"></td>`).join('')}</tr>`).join('')}
+  </tbody></table></div></div>
+  <div class="card pad" style="margin-top:14px"><h2>Payment Accounts</h2><p class="muted small">Shown to buyers on the checkout page. Add your JazzCash, Easypaisa or bank account for PKR, and a USDT address for USD.</p><div id="ms"></div>
+    <button class="btn sm" id="addM" style="margin-top:12px" type="button">Add Payment Account</button></div>
+  <div class="card pad" style="margin-top:14px"><h2>Checkout Notice</h2><p class="muted small">Optional message at the top of the checkout page, for example a holiday delay.</p><input id="notice" maxlength="300" value="${esc(s.notice || '')}" style="margin-top:10px"></div>
+  <div style="display:flex;gap:10px;margin-top:18px"><button class="btn pri" id="save" type="button">Save Settings</button><span class="err" id="setErr" style="margin:12px 0 0"></span></div>
+  <div class="card pad" style="margin-top:22px"><h2>License Signing Key</h2><p class="muted small">Licenses from this panel are signed with this key, created inside your Cloudflare account. VERDIQ trusts it built-in. The private half never leaves the database.</p><div class="keyfull mono">${esc(s.publicKey)}</div></div>`;
+  const ms = $('#ms');
+  const addRow = (m = { name: '', details: '', currency: 'pkr' }) => {
+    const r = document.createElement('div'); r.className = 'mrow';
+    r.innerHTML = `<input placeholder="Name, e.g. JazzCash" maxlength="60" class="mn"><textarea placeholder="Account number and account title" maxlength="400" class="md"></textarea><select class="mc"><option value="pkr">PKR</option><option value="usd">USD</option></select><button class="btn sm danger" type="button">Remove</button>`;
+    $('.mn', r).value = m.name; $('.md', r).value = m.details; $('.mc', r).value = m.currency || 'pkr';
+    $('button', r).onclick = () => r.remove();
+    ms.appendChild(r);
+  };
+  (s.methods.length ? s.methods : [{ name: 'JazzCash', details: '', currency: 'pkr' }, { name: 'Easypaisa', details: '', currency: 'pkr' }, { name: 'USDT (TRC20)', details: '', currency: 'usd' }]).forEach(addRow);
+  $('#addM').onclick = () => addRow();
+  $('#save').onclick = async () => {
+    const pricing = {};
+    $$('input[data-p]').forEach((i) => { pricing[i.dataset.p] ??= {}; pricing[i.dataset.p][i.dataset.t] ??= {}; pricing[i.dataset.p][i.dataset.t][i.dataset.c] = Number(i.value); });
+    const methods = $$('.mrow', ms).map((r) => ({ name: $('.mn', r).value.trim(), details: $('.md', r).value.trim(), currency: $('.mc', r).value })).filter((m) => m.name && m.details);
+    try { await api('/api/admin/settings', { method: 'POST', body: JSON.stringify({ pricing, methods, notice: $('#notice').value }) }); toast('Settings saved'); }
+    catch (e) { if (e.message !== 'signin') $('#setErr').textContent = e.message; }
+  };
+}
+
+(async () => {
+  try {
+    await api('/api/admin/summary');
+    $('#tabs').hidden = false; $('#out').hidden = false;
+    setTab(['overview', 'orders', 'licenses', 'settings'].includes(tab) ? tab : 'overview');
+  } catch (e) { if (e.message !== 'signin') app.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+})();
+</script>
+</body>
+</html>
