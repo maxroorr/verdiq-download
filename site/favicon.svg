@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-label="VERDIQ">
+<rect x="1.5" y="1.5" width="61" height="61" rx="13" fill="#12151A" stroke="#2A3039"/>
+<g fill="none" stroke="#5E6873" stroke-width="2.4" stroke-linecap="round">
+<path d="M11 19V11h8"/><path d="M45 11h8v8"/><path d="M53 45v8h-8"/><path d="M19 53h-8v-8"/></g>
+<path d="M19.5 24.5 30 44" fill="none" stroke="#E6EAF0" stroke-width="5.6" stroke-linecap="round"/>
+<path d="M30 44 45.5 18.5" fill="none" stroke="#4FE3C1" stroke-width="5.6" stroke-linecap="round"/>
+<circle cx="30" cy="44" r="2.8" fill="#4FE3C1"/>
+</svg>

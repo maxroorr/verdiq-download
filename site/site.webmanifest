@@ -1,0 +1,12 @@
+{
+  "name": "VERDIQ — Laptop Inspection Software",
+  "short_name": "VERDIQ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0E1013",
+  "theme_color": "#0E1013",
+  "icons": [
+    { "src": "/media/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/media/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
